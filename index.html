@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- so letters and symbols show up right -->
+    <meta charset="UTF-8">
+
+    <!-- makes the page fit phones and laptops -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- title in the browser tab -->
+    <title>EmailGuard AI | Suspicious Email Detection</title>
+
+    <!-- our css file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- small logo in the browser tab -->
+    <link rel="icon" type="image/png" href="/logo.png">
+    <!-- dark mode: load the saved choice before the page shows (no white flash) -->
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Top navigation bar -->
+    <header class="site-header">
+        <div class="container nav-content">
+            <!-- logo, clicking it takes you back to the top (id="home") -->
+            <a class="logo" href="#home" aria-label="EmailGuard And Guidance AI Home">
+                <img class="logo-icon" src="/logo.png" alt="" aria-hidden="true">
+                <span>EmailGuard And Guidance <strong>AI</strong></span>
+            </a>
+
+            <!-- links to the sections of the page -->
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <!-- right side: dark mode button + analyzer button -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch dark mode">
+                    <!-- moon shows in light mode, sun shows in dark mode -->
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+                </button>
+                <a class="nav-button" href="#analyzer">Try Email Analyzer <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero section (the logo link goes here) -->
+        <section class="hero container" id="home">
+            <div class="eyebrow">
+                <span class="status-dot" aria-hidden="true"></span>
+                AI-Based Email Security Project
+            </div>
+
+            <h1>Detect suspicious emails<br><span>before you click.</span></h1>
+
+            <p class="hero-description">
+                Check an email's link, sender address, and full message text in one place.
+                A simpler way to prepare messages for phishing analysis.
+            </p>
+
+            <!-- small tags showing what you can enter -->
+            <div class="hero-tags" aria-label="Information you can enter">
+                <span>↗ URL</span>
+                <span>@ Sender Address</span>
+                <span>✉ Message Text</span>
+            </div>
+        </section>
+
+        <!-- Main card: the form -->
+        <section class="analyzer-section container" id="analyzer" aria-labelledby="form-title">
+            <div class="analyzer-card">
+                <div class="card-top">
+                    <div>
+                        <span class="step-label">STEP 01 / INPUT DETAILS</span>
+                        <h2 id="form-title">Analyze a suspicious email</h2>
+                        <p>Paste the information from the email you want to check.</p>
+                    </div>
+                    <span class="card-badge">3 INPUTS</span>
+                </div>
+
+                <!--
+                    3 inputs (URL, email, message) + the questions.
+                    when you press the button it goes to app.py (/analyze)
+                    and app.py runs the 4 AIs.
+                -->
+                <form class="analysis-form" action="/analyze" method="post">
+
+                    <!-- 1st input: the link from the email -->
+                    <div class="form-field">
+                        <div class="field-heading">
+                            <label for="email-url"><span class="field-number">01</span> URL</label>
+                            <span class="optional-text">Optional</span>
+                        </div>
+                        <input
+                            type="url"
+                            id="email-url"
+                            name="url"
+                            placeholder="https://example.com/verify-account"
+                            autocomplete="url"
+                        >
+                        <small>Paste any website link included in the email.</small>
+                    </div>
+
+                    <!-- 2nd input: who sent the email -->
+                    <div class="form-field">
+                        <div class="field-heading">
+                            <label for="sender-address"><span class="field-number">02</span> Email Address</label>
+                            <span class="required-text">Required</span>
+                        </div>
+                        <input
+                            type="email"
+                            id="sender-address"
+                            name="sender_email"
+                            placeholder="sender@example.com"
+                            autocomplete="off"
+                            required
+                        >
+                        <small>Enter the email address of the sender.</small>
+                    </div>
+
+                    <!--
+                        3rd input: the whole email text.
+                        textarea because emails are long and have many lines.
+                        AI 1 reads this part.
+                    -->
+                    <div class="form-field">
+                        <div class="field-heading">
+                            <label for="message-body"><span class="field-number">03</span> Message Body</label>
+                            <span class="required-text">Required</span>
+                        </div>
+                        <textarea
+                            id="message-body"
+                            name="message_text"
+                            rows="6"
+                            placeholder="Paste the full email message here...&#10;Example: Your bank account will be closed today. Verify your password immediately!"
+                            required
+                        ></textarea>
+                        <small>Paste the full email text, not only the subject line.</small>
+                    </div>
+
+                    <!--
+                        what did the user already do with the email?
+                        AI 4 uses these answers to pick the right steps.
+                    -->
+                    <fieldset class="form-field action-questions">
+                        <legend class="field-heading">
+                            <span class="question-title"><span class="field-number">04</span> What have you already done?</span>
+                            <span class="optional-text">Optional</span>
+                        </legend>
+                        <div class="question-grid">
+                            <label class="question-option">
+                                <input type="checkbox" name="clicked" value="yes">
+                                <span>I opened the link</span>
+                            </label>
+                            <label class="question-option">
+                                <input type="checkbox" name="shared" value="yes">
+                                <span>I shared a password</span>
+                            </label>
+                            <label class="question-option">
+                                <input type="checkbox" name="opened_file" value="yes">
+                                <span>I opened an attachment or downloaded a file</span>
+                            </label>
+                            <label class="question-option">
+                                <input type="checkbox" name="paid" value="yes">
+                                <span>I paid money or entered card details</span>
+                            </label>
+                        </div>
+                        <small>Tick what applies so the guidance matches your situation.</small>
+                    </fieldset>
+
+                    <!-- submit, this opens the results page -->
+                    <button class="analyze-button" type="submit">
+                        Analyze Email <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-note"> Checked by four AI models: message, sender, URL and guidance.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="how-section container" id="how-it-works">
+            <div class="section-heading">
+                <span class="step-label">SIMPLE PROCESS</span>
+                <h2>How it works</h2>
+                <p>Three simple steps to prepare an email for analysis.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-icon" aria-hidden="true">↗</span>
+                    <h3>1. Add the URL</h3>
+                    <p>Paste the website link from the message, if there is one.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-icon" aria-hidden="true">@</span>
+                    <h3>2. Enter the sender</h3>
+                    <p>Type the email address that sent you the message.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-icon" aria-hidden="true">✉</span>
+                    <h3>3. Paste the message</h3>
+                    <p>Paste the full email text so the AI can analyze the message content.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- About: idea, team and supervisor -->
+        <section class="about-section" id="about">
+            <div class="container about-content">
+
+                <!-- left side: the idea and what we used -->
+                <div class="about-description">
+                    <span class="step-label">ABOUT THE PROJECT</span>
+                    <h2>About EmailGuard And Guidance AI</h2>
+                    <p>
+                        EmailGuard And Guidance AI is a student project designed to help users identify
+                        suspicious and potentially fraudulent email messages.
+                    </p>
+
+                    <h3>Our Project Idea</h3>
+                    <p>
+                        The user enters the message body, the sender's email address,
+                        and any URL included in the email. Four AI models work together:
+                        one checks the message text, one checks the sender address,
+                        one checks the URL, and the fourth chooses the safety steps.
+                        They use Natural Language Processing (NLP), TF-IDF,
+                        and Logistic Regression to estimate phishing risk.
+                    </p>
+                    <p>
+                        The result page shows a risk percentage, a risk level,
+                        understandable reasons for the result, and the steps to stay safe.
+                    </p>
+
+                    <h3>Our Goal</h3>
+                    <p>
+                        Help people recognize phishing attempts, avoid unsafe links,
+                        and make safer decisions before sharing personal information.
+                    </p>
+                </div>
+
+                <!-- right side: team, supervisor and uni -->
+                <div class="about-team">
+                    <span class="step-label">MEET THE TEAM</span>
+                    <h2>Project Team</h2>
+
+                    <div class="team-members">
+                        <button class="team-member member-card" type="button"
+                                data-name="Nawaf Ibrahim AlKhudaydi"
+                                data-about="Nawaf is a Computer Science and AI student at Umm Al-Qura University. In this project, he focused on back-end development, building and connecting the AI models that analyze suspicious emails."
+                                data-linkedin="https://www.linkedin.com/in/nawaf-alkhudaydi/"
+                                aria-haspopup="dialog" aria-controls="memberModal">
+                            <span class="supervisor-name">Nawaf Ibrahim AlKhudaydi</span>
+                            <span class="open-icon" aria-hidden="true">↗</span>
+                        </button>
+                        <button class="team-member member-card" type="button"
+                                data-name="Alwaleed Abbad Alqarni"
+                                data-about="Alwaleed is a Computer Science and AI student at Umm Al-Qura University. In this project, he focused on front-end development, designing a clear and easy to use interface for the website."
+                                data-linkedin="https://www.linkedin.com/in/الوليد-القرني-422a41331?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                                aria-haspopup="dialog" aria-controls="memberModal">
+                            <span class="supervisor-name">Alwaleed Abbad Alqarni</span>
+                            <span class="open-icon" aria-hidden="true">↗</span>
+                        </button>
+                        <button class="team-member member-card" type="button"
+                                data-name="Faisal Khalid Almatrafi"
+                                data-about="Faisal is a Computer Science and AI student at Umm Al-Qura University. In this project, he focused on back-end development, working on the server and the data that powers the AI analysis."
+                                data-linkedin="https://www.linkedin.com/in/faisal-al-matrafi-5812a7304?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                                aria-haspopup="dialog" aria-controls="memberModal">
+                            <span class="supervisor-name">Faisal Khalid Almatrafi</span>
+                            <span class="open-icon" aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                    <p class="supervisor-hint">Click a name to learn more.</p>
+
+                    <!-- supervisor card, it's a button that opens a popup -->
+                    <div class="supervisor-section">
+                        <span class="step-label">PROJECT SUPERVISOR</span>
+                        <button class="team-member supervisor-card"
+                                id="openSupervisor"
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-controls="supervisorModal">
+                            <span class="supervisor-name">Dr. Mohammed Ali Eid Alghamdi</span>
+                            <span class="open-icon" aria-hidden="true">↗</span>
+                        </button>
+                        <p class="supervisor-hint">Click to learn about the supervisor.</p>
+                    </div>
+
+                    <!-- uni info under the supervisor card -->
+                    <p class="university-name">
+                        Umm Al-Qura University<br>
+                        College of Computing<br>
+                        Department of Computer Science &amp; Artificial Intelligence
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Page footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span>© 2026 EmailGuard And Guidance AI — Student Project</span>
+            <span>Designed for suspicious email detection</span>
+        </div>
+    </footer>
+
+    <dialog id="supervisorModal" class="supervisor-modal" aria-labelledby="supervisorTitle">
+        <!-- close button -->
+        <button type="button" id="closeSupervisor" class="close-modal"
+                aria-label="Close supervisor information">&times;</button>
+
+        <div class="modal-content">
+            <span class="step-label">PROJECT SUPERVISOR</span>
+            <h2 id="supervisorTitle">Dr. Mohammed Ali Eid Alghamdi</h2>
+            <p class="supervisor-role">
+                College of Computing<br>
+                Department of Computer Science &amp; Artificial Intelligence<br>
+                Umm Al-Qura University
+            </p>
+
+            <h3>About the Supervisor</h3>
+            <p>
+                Dr. Mohammed Ali Eid Alghamdi is passionate about his work and always eager to collaborate with others to achieve success. He holds a PhD in Computer Science and enjoys taking on new challenges.
+            </p>
+            <p>
+                He was listed among the world's top 2% scientists for 2026 by Stanford University Elsevier, with research in artificial intelligence, machine learning, and networks.
+            </p>
+            <p>
+                He can be reached through his LinkedIn profile or by email at mohed.alghamdi@gmail.com.
+            </p>
+            <!-- opens his LinkedIn in a new tab -->
+            <a class="linkedin-button" href="https://www.linkedin.com/in/maeghamdi"
+               target="_blank" rel="noopener noreferrer">View LinkedIn Profile ↗</a>
+        </div>
+    </dialog>
+
+    <dialog id="memberModal" class="supervisor-modal" aria-labelledby="memberTitle">
+        <button type="button" id="closeMember" class="close-modal"
+                aria-label="Close team member information">&times;</button>
+
+        <div class="modal-content">
+            <span class="step-label">PROJECT TEAM MEMBER</span>
+            <h2 id="memberTitle"></h2>
+            <p class="supervisor-role">
+                Computer Science &amp; Artificial Intelligence Student<br>
+                Umm Al-Qura University
+            </p>
+
+            <h3>About</h3>
+            <p id="memberAbout"></p>
+
+            <!-- the link comes from data-linkedin on the card -->
+            <a class="linkedin-button" id="memberLinkedin" href="#"
+               target="_blank" rel="noopener noreferrer">View LinkedIn Profile ↗</a>
+        </div>
+    </dialog>
+
+    <!--
+         JavaScript: open and close the popup window
+         This code can be moved to script.js later if needed
+         -->
+    <script>
+        // grab the popup and its two buttons
+        const supervisorModal = document.getElementById("supervisorModal");
+        const openSupervisorButton = document.getElementById("openSupervisor");
+        const closeSupervisorButton = document.getElementById("closeSupervisor");
+
+        // open the popup when the card is clicked
+        openSupervisorButton.addEventListener("click", function () {
+            supervisorModal.showModal();
+        });
+
+        // close it with the ×
+        closeSupervisorButton.addEventListener("click", function () {
+            supervisorModal.close();
+        });
+
+        // also close it if you click outside the box
+        supervisorModal.addEventListener("click", function (event) {
+            if (event.target === supervisorModal) {
+                const bounds = supervisorModal.getBoundingClientRect();
+                const outside = event.clientX < bounds.left || event.clientX > bounds.right ||
+                                event.clientY < bounds.top || event.clientY > bounds.bottom;
+                if (outside) supervisorModal.close();
+            }
+        });
+
+        // team member popup
+        const memberModal = document.getElementById("memberModal");
+        const memberTitle = document.getElementById("memberTitle");
+        const memberAbout = document.getElementById("memberAbout");
+        const memberLinkedin = document.getElementById("memberLinkedin");
+
+        document.querySelectorAll(".member-card").forEach(function (card) {
+            card.addEventListener("click", function () {
+                const name = card.dataset.name;
+                const link = card.dataset.linkedin;
+
+                memberTitle.textContent = name;
+                // the about text comes from data-about on the card
+                memberAbout.textContent = card.dataset.about;
+
+                // the button always shows
+                // no link yet? it searches LinkedIn for the name instead
+                memberLinkedin.href = link ||
+                    "https://www.linkedin.com/search/results/people/?keywords=" +
+                    encodeURIComponent(name);
+
+                memberModal.showModal();
+            });
+        });
+
+        document.getElementById("closeMember").addEventListener("click", function () {
+            memberModal.close();
+        });
+
+        // close when clicking outside the box
+        memberModal.addEventListener("click", function (event) {
+            if (event.target === memberModal) {
+                const bounds = memberModal.getBoundingClientRect();
+                const outside = event.clientX < bounds.left || event.clientX > bounds.right ||
+                                event.clientY < bounds.top || event.clientY > bounds.bottom;
+                if (outside) memberModal.close();
+            }
+        });
+
+        // Esc already closes a dialog, no code needed
+    </script>
+    <!-- dark mode button: switch and remember the choice -->
+    <script>
+        document.getElementById("themeToggle").addEventListener("click", function () {
+            const dark = document.documentElement.classList.toggle("dark");
+            localStorage.setItem("theme", dark ? "dark" : "light");
+        });
+    </script>
+</body>
+</html>

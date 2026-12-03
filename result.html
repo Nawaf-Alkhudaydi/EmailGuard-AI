@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- so letters and symbols show up right -->
+    <meta charset="UTF-8">
+
+    <!-- makes the page fit phones and laptops -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- title in the browser tab -->
+    <title>Analysis Result | EmailGuard AI</title>
+
+    <!-- same css as the home page -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- small logo in the browser tab -->
+    <link rel="icon" type="image/png" href="/logo.png">
+    <!-- dark mode: load the saved choice before the page shows (no white flash) -->
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Top navigation bar (same as the home page) -->
+    <header class="site-header">
+        <div class="container nav-content">
+            <a class="logo" href="/#home" aria-label="EmailGuard And Guidance AI Home">
+                <img class="logo-icon" src="/logo.png" alt="" aria-hidden="true">
+                <span>EmailGuard And Guidance <strong>AI</strong></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="/#home">Home</a>
+                <a href="/#how-it-works">How It Works</a>
+                <a href="/#about">About</a>
+            </nav>
+
+            <!-- right side: dark mode button + analyzer button -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch dark mode">
+                    <!-- moon shows in light mode, sun shows in dark mode -->
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+                </button>
+                <a class="nav-button" href="/#analyzer">Try Email Analyzer <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="results-section container" id="results">
+
+            {% if error %}
+            <!-- Shows up if the form was empty -->
+            <div class="analyzer-card">
+                <div class="card-top">
+                    <div>
+                        <span class="step-label">STEP 02 / ANALYSIS RESULT</span>
+                        <h2>We could not analyze this email</h2>
+                        <p>{{ error }}</p>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <a class="analyze-button" href="/#analyzer">Go Back to the Form <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+
+            {% else %}
+            <!-- Card 1: overall risk + each AI -->
+            <div class="analyzer-card">
+                <div class="card-top">
+                    <div>
+                        <span class="step-label">STEP 02 / ANALYSIS RESULT</span>
+                        <h2>Analysis result</h2>
+                        <p>The overall phishing risk from the four AI models.</p>
+                    </div>
+                    <span class="level-badge {{ result.css }}">{{ result.level }}</span>
+                </div>
+
+                <div class="result-body">
+                    <!-- the big number -->
+                    <div class="overall-box">
+                        <span class="overall-label">Overall risk</span>
+                        <span class="overall-percent {{ result.css }}">{{ result.overall }}%</span>
+                        <span class="overall-level {{ result.css }}">{{ result.level }}</span>
+                        <div class="risk-meter" aria-hidden="true">
+                            <span class="{{ result.css }}" style="width: {{ result.overall }}%"></span>
+                        </div>
+
+                        <!-- the 5 levels, the current one is highlighted -->
+                        <ul class="risk-scale" aria-label="Risk levels">
+                            {% for step in result.scale %}
+                            <li class="{{ step.css }}{% if step.active %} is-active{% endif %}">
+                                <span class="scale-name">{{ step.name }}</span>
+                                <span class="scale-range">{{ step.range }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        <small>
+                            Formula:
+                            {% for part in result.parts if part.percent is not none %}{% if not loop.first %} + {% endif %}{{ part.title }} {{ part.weight }}%{% endfor %}
+                        </small>
+                    </div>
+
+                    <!-- each AI with its reasons -->
+                    <div class="score-list">
+                        {% for part in result.parts %}
+                        <article class="score-row">
+                            <div class="score-heading">
+                                <span class="step-icon" aria-hidden="true">{{ part.icon }}</span>
+                                <h3>{{ part.title }}</h3>
+
+                                {% if part.unsupported %}
+                                <span class="score-value level-none">Not calculated</span>
+                                {% elif part.percent is none %}
+                                <span class="score-value level-none">N/A</span>
+                                {% else %}
+                                <span class="score-value {{ part.css }}">{{ part.percent }}% · {{ part.level }}</span>
+                                {% endif %}
+                            </div>
+
+                            {% if part.percent is not none %}
+                            <div class="risk-meter" aria-hidden="true">
+                                <span class="{{ part.css }}" style="width: {{ part.percent }}%"></span>
+                            </div>
+                            {% endif %}
+
+                            {% if part.unsupported %}
+                            <p class="score-note">Domain not supported: the AI was not trained on this domain, so the sender risk is not calculated.</p>
+                            {% elif part.percent is none %}
+                            <p class="score-note">No input was given for this part.</p>
+                            {% endif %}
+
+                            {% if part.reasons %}
+                            <ul class="reason-list">
+                                {% for reason in part.reasons %}
+                                <li>{{ reason }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </article>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {% if result.is_safe %}
+            <!-- Card 2 (safe email): just tips for later -->
+            <div class="guidance-section">
+                <div class="section-heading">
+                    <span class="step-label">STEP 03 / GENERAL TIPS</span>
+                    <h2>No warning signs found</h2>
+                    <p>This email looks safe. The tips below are general precautions for future emails.</p>
+                </div>
+
+                {% for risk in result.risks %}
+                <article class="guidance-card safe-card">
+                    <span class="safe-note">✓ Precaution only: no action is needed for this email</span>
+
+                    <ol class="guidance-steps">
+                        {% for title, explanation in risk.steps %}
+                        <li>
+                            <strong>{{ title }}</strong>
+                            <p>{{ explanation }}</p>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </article>
+                {% endfor %}
+
+                <a class="analyze-button" href="/#analyzer">Analyze Another Email <span aria-hidden="true">→</span></a>
+                <p class="form-note">These are experimental scores, not guaranteed phishing probabilities.</p>
+            </div>
+
+            {% else %}
+            <!-- Card 2: risks and what to do -->
+            <div class="guidance-section">
+                <div class="section-heading">
+                    <span class="step-label">STEP 03 / SAFETY GUIDANCE</span>
+                    <h2>How to stay safe</h2>
+                    <p>Expected risks for this email and the steps to follow, in order.</p>
+                </div>
+
+                {% for risk in result.risks %}
+                <article class="guidance-card">
+                    <span class="step-label">EXPECTED RISK {{ loop.index }}</span>
+                    <h3>{{ risk.expected_risk }}</h3>
+                    <p class="guidance-problem">{{ risk.problem_title }}</p>
+
+                    <ol class="guidance-steps">
+                        {% for title, explanation in risk.steps %}
+                        <li>
+                            <strong>{{ title }}</strong>
+                            <p>{{ explanation }}</p>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </article>
+                {% endfor %}
+
+                <a class="analyze-button" href="/#analyzer">Analyze Another Email <span aria-hidden="true">→</span></a>
+                <p class="form-note">These are experimental scores, not guaranteed phishing probabilities.</p>
+            </div>
+            {% endif %}
+            {% endif %}
+
+        </section>
+    </main>
+
+    <!-- Page footer (same as the home page) -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span>© 2026 EmailGuard And Guidance AI — Student Project</span>
+            <span>Designed for suspicious email detection</span>
+        </div>
+    </footer>
+
+    <!-- dark mode button: switch and remember the choice -->
+    <script>
+        document.getElementById("themeToggle").addEventListener("click", function () {
+            const dark = document.documentElement.classList.toggle("dark");
+            localStorage.setItem("theme", dark ? "dark" : "light");
+        });
+    </script>
+</body>
+</html>

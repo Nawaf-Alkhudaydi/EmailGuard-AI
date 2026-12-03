@@ -1,0 +1,853 @@
+/* basic settings: colors and sizes */
+:root {
+    --primary: #2759d8;           /* main blue */
+    --primary-dark: #1a42b4;         /* darker blue for hover */
+    --navy: #111e3b;               /* headings */
+    --text: #4f5b74;                 /* normal text */
+    --line: #e4eaf5;                /* borders */
+    --background: #f7faff;            /* page background */
+    --white: #ffffff;          /* cards */
+}
+
+/* padding counts inside the width (easier sizing) */
+* { box-sizing: border-box; }
+
+/* smooth scroll when you click a menu link */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /* so the header doesn't hide the section title */
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--navy);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* same width for everything, centered */
+.container {
+    width: min(1100px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+/* Top navigation bar (Navbar) */
+/* header stays on top while scrolling */
+.site-header {
+    position: sticky;                 /* sticks while scrolling */
+    top: 0;                           /* at the very top */
+    z-index: 1000;                    /* above everything else */
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);     /* small blur behind it */
+}
+
+.nav-content {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+}
+
+.logo strong { color: var(--primary); }
+
+.logo-icon {
+    display: block;
+    width: auto;
+    height: 62px;
+}
+
+.nav-links { display: flex; gap: 34px; }
+.nav-links a { color: var(--text); font-size: 14px; font-weight: 600; }
+.nav-links a:hover { color: var(--primary); }
+
+.nav-button {
+    padding: 10px 17px;
+    background: #eaf0ff;
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.nav-button:hover { background: #dce6ff; }
+
+/* Top section (Hero): heading and description */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 78px 10px 44px;
+}
+
+/* little badge above the title */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px;
+    border: 1px solid #dbe7ff;
+    border-radius: 99px;
+    background: #edf4ff;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22b889;
+}
+
+.hero h1 {
+    margin: 22px 0 16px;
+    font-size: clamp(34px, 5vw, 56px); /* gets smaller on small screens */
+    line-height: 1.17;
+    letter-spacing: -1.8px;
+}
+
+.hero h1 span { color: var(--primary); }
+
+.hero-description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.hero-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.hero-tags span {
+    padding: 6px 12px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: #62708d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Form card */
+.analyzer-section { padding-bottom: 92px; }
+
+.analyzer-card {
+    width: min(820px, 100%);
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid #e3eaf7;
+    border-radius: 20px;
+    box-shadow: 0 20px 55px rgba(24, 53, 112, 0.09);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 29px 34px 25px;
+    border-bottom: 1px solid var(--line);
+}
+
+.step-label {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.card-top h2 { margin: 9px 0 4px; font-size: 25px; letter-spacing: -0.5px; }
+.card-top p { margin: 0; color: var(--text); font-size: 14px; }
+
+.card-badge {
+    flex-shrink: 0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: #eaf8f1;
+    color: #16885d;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* space inside the card */
+.analysis-form { padding: 30px 34px 32px; }
+.form-field { margin-bottom: 25px; }
+
+.field-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 9px;
+}
+
+.field-heading label { font-size: 14px; font-weight: 750; }
+
+.field-number {
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    margin-right: 9px;
+    border-radius: 7px;
+    background: #eef3ff;
+    color: var(--primary);
+    font-size: 11px;
+}
+
+.optional-text, .required-text { font-size: 11px; font-weight: 700; }
+.optional-text { color: #8b96aa; }
+.required-text { color: var(--primary); }
+
+/* same look for all three inputs */
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 0 16px;
+    background: #fbfcff;
+    color: var(--navy);
+    border: 1px solid #dce4f2;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* fixed height for url and email */
+.form-field input { height: 54px; }
+
+/*
+   message box: big so you can paste a whole email.
+   resize: vertical = you can drag it taller if you need
+*/
+.form-field textarea {
+    display: block;
+    min-height: 160px;
+    padding: 14px 16px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: #9aa6bc; }
+
+/* blue outline when you click an input */
+.form-field input:focus,
+.form-field textarea:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(39, 89, 216, 0.11);
+}
+
+.form-field small {
+    display: block;
+    margin-top: 6px;
+    color: #8692a7;
+    font-size: 12px;
+}
+
+/* the Analyze Email button */
+.analyze-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 55px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 11px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.analyze-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.analyze-button span { font-size: 21px; }
+
+.form-note {
+    margin: 12px 0 0;
+    color: #8390a7;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* How-it-works cards */
+.how-section { padding-bottom: 100px; }
+.section-heading { text-align: center; margin-bottom: 31px; }
+.section-heading h2 { margin: 7px 0; font-size: 32px; }
+.section-heading p { margin: 0; color: var(--text); }
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on a laptop */
+    gap: 20px;
+}
+
+.step-card {
+    padding: 28px 25px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.step-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #ebf1ff;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.step-card h3 { margin: 17px 0 8px; font-size: 17px; }
+.step-card p { margin: 0; color: var(--text); font-size: 14px; }
+
+/* About section and site footer */
+.about-section {
+    padding: 54px 0;
+    background: #ecf2ff;
+    border-block: 1px solid #e1e9fa;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-content h2 { margin: 8px 0 0; font-size: 29px; line-height: 1.25; }
+.about-content p { margin: 0; color: var(--text); font-size: 14px; }
+
+.site-footer { background: white; }
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 24px;
+    color: #8490a3;
+    font-size: 12px;
+}
+
+/* Responsive: adjust the site for mobile screens */
+@media (max-width: 700px) {
+    .nav-content { min-height: 67px; }
+    .nav-links { display: none; } /* hide the menu on phones, not enough space */
+    .nav-button { padding: 8px 10px; font-size: 12px; }
+    .logo { font-size: 17px; }
+    .logo-icon { height: 38px; }
+
+    .hero { padding: 62px 0 37px; }
+    .hero h1 { letter-spacing: -1px; }
+    .hero-description { font-size: 14px; }
+
+    .card-top { padding: 23px 20px 21px; }
+    .card-top h2 { font-size: 21px; }
+    .card-badge { display: none; }
+    .analysis-form { padding: 24px 20px; }
+
+    .steps-grid { grid-template-columns: 1fr; } /* 1 column on phones */
+    .analyzer-section { padding-bottom: 70px; }
+    .how-section { padding-bottom: 70px; }
+    .about-content { grid-template-columns: 1fr; gap: 17px; }
+    .footer-content { flex-direction: column; gap: 6px; }
+}
+
+/* turn off animations for people who disabled them */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}
+
+/* About: project description, team and supervisor */
+/* both columns start from the top */
+.about-content { align-items: start; }
+
+/* project text */
+.about-description h2 { margin: 9px 0 18px; }
+.about-description h3 { margin: 24px 0 8px; font-size: 18px; }
+.about-description p { margin: 0 0 14px; line-height: 1.85; }
+
+/* the team card */
+.about-team {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(24, 53, 112, 0.05);
+}
+.about-team h2 { margin: 9px 0 22px; }
+.team-members { display: flex; flex-direction: column; gap: 12px; }
+
+/* each name in its own row */
+.team-member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 66px;
+    padding: 15px;
+    background: #f5f8ff;
+    border: 1px solid #e1e9fa;
+    border-radius: 11px;
+    text-align: left;
+    transition: background 0.2s, transform 0.2s;
+}
+.team-member h3, .supervisor-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.5;
+}
+
+/* supervisor and student cards are clickable */
+.supervisor-section { margin-top: 28px; }
+.supervisor-card { margin-top: 12px; }
+.supervisor-card, .member-card { cursor: pointer; }
+.supervisor-card:hover, .member-card:hover { background: #eaf1ff; transform: translateY(-2px); }
+.supervisor-card:focus-visible, .member-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.linkedin-button[hidden] { display: none; }
+.open-icon { margin-left: auto; color: var(--primary); font-size: 21px; }
+.about-team .supervisor-hint { margin: 8px 0 0; font-size: 12px; color: #7f8ca3; }
+
+/* uni name under the supervisor */
+.about-team .university-name {
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: #7f8ca3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Supervisor popup */
+.supervisor-modal {
+    position: fixed;
+    width: min(530px, calc(100% - 30px));
+    max-height: 86vh;
+    margin: auto;
+    padding: 36px 32px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 20px;
+    background: white;
+    color: var(--navy);
+    box-shadow: 0 24px 80px rgba(4, 19, 49, 0.3);
+}
+
+/* blur the page behind the popup */
+.supervisor-modal::backdrop {
+    background: rgba(10, 22, 45, 0.54);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.modal-content { text-align: center; padding-top: 6px; }
+.modal-content h2 { font-size: 24px; margin: 12px 0 8px; line-height: 1.35; }
+.modal-content h3 {
+    font-size: 17px;
+    margin: 22px 0 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+.modal-content p { font-size: 14px; line-height: 1.8; color: var(--text); margin: 0 0 15px; }
+.modal-content .supervisor-role { color: var(--primary); font-size: 13px; margin: 0; }
+
+/* LinkedIn button */
+.linkedin-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 22px;
+    background: #0a66c2;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+}
+.linkedin-button:hover { background: #004182; }
+.linkedin-button:focus-visible { outline: 3px solid #86bfff; outline-offset: 3px; }
+
+/* the X in the corner */
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    padding: 4px 10px;
+    border: 0;
+    background: transparent;
+    color: #69758a;
+    font-size: 30px;
+    line-height: 1.1;
+}
+.close-modal:hover { color: #cc3442; }
+.close-modal:focus-visible { outline: 2px solid var(--primary); }
+
+/* team card and popup on phones */
+@media (max-width: 700px) {
+    .about-team { padding: 21px; }
+    .supervisor-modal { padding: 35px 23px 25px; }
+    .modal-content h2 { font-size: 20px; }
+}
+
+/* Questions in the form (04) */
+.action-questions { border: 0; padding: 0; margin: 0 0 25px; min-width: 0; }
+.action-questions legend { width: 100%; padding: 0; }
+.question-title { font-size: 14px; font-weight: 750; }
+
+/* 4 questions in 2 columns */
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* each question looks like a small card */
+.question-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 10px 14px;
+    background: #fbfcff;
+    border: 1px solid #dce4f2;
+    border-radius: 10px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.question-option:hover { border-color: var(--primary); }
+.question-option:has(input:checked) { background: #eef3ff; border-color: var(--primary); }
+
+/* checkboxes shouldn't get the input style */
+.form-field .question-option input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--primary);
+}
+
+/* Results page: scores */
+.results-section { padding: 56px 0 92px; }
+.result-body { padding: 30px 34px 32px; }
+
+/* colors for each risk level */
+/* --level = text, --level-fill = bars, --level-bg = light background */
+.level-normal { --level: #166534; --level-fill: #15803d; --level-bg: #e7f6ec; }
+.level-low { --level: #3f6212; --level-fill: #84cc16; --level-bg: #f0f9e1; }
+.level-suspicious { --level: #854d0e; --level-fill: #eab308; --level-bg: #fef8dc; }
+.level-high { --level: #c2410c; --level-fill: #f97316; --level-bg: #fff0e6; }
+.level-critical { --level: #b91c1c; --level-fill: #dc2626; --level-bg: #fdecec; }
+.level-none { --level: #69758a; --level-fill: #69758a; --level-bg: #f1f4f9; }
+
+/* badge in the card corner */
+.level-badge {
+    flex-shrink: 0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: var(--level-bg);
+    color: var(--level);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* box for the overall % */
+.overall-box {
+    padding: 24px;
+    margin-bottom: 25px;
+    background: #fbfcff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+}
+.overall-label { display: block; color: var(--text); font-size: 13px; font-weight: 700; }
+.overall-percent {
+    display: block;
+    margin: 4px 0 14px;
+    color: var(--level);
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1.5px;
+}
+.overall-box small { display: block; margin-top: 12px; color: #8692a7; font-size: 12px; }
+
+/* the progress bar */
+.risk-meter {
+    height: 8px;
+    overflow: hidden;
+    background: #eef3ff;
+    border-radius: 99px;
+}
+.risk-meter span {
+    display: block;
+    height: 100%;
+    background: var(--level-fill);
+    border-radius: 99px;
+}
+
+/* one row per AI */
+.score-list { display: flex; flex-direction: column; gap: 14px; }
+.score-row {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.score-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.score-heading .step-icon { width: 38px; height: 38px; font-size: 18px; }
+.score-heading h3 { margin: 0; font-size: 16px; }
+.score-value {
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--level-bg);
+    color: var(--level);
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.score-note { margin: 0; color: var(--text); font-size: 13px; }
+
+/* reasons under each score */
+.reason-list { margin: 12px 0 0; padding-left: 20px; color: var(--text); font-size: 13px; }
+.reason-list li { margin-bottom: 4px; }
+
+/* Results page: risks and steps */
+.guidance-section { width: min(820px, 100%); margin: 70px auto 0; }
+
+.guidance-card {
+    margin-bottom: 20px;
+    padding: 28px 30px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.guidance-card h3 { margin: 8px 0 4px; font-size: 19px; line-height: 1.4; }
+.guidance-problem { margin: 0 0 18px; color: var(--text); font-size: 14px; }
+
+/* numbered steps */
+.guidance-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.guidance-steps li {
+    position: relative;
+    padding: 14px 0 14px 46px;
+    border-top: 1px solid var(--line);
+    counter-increment: step;
+}
+.guidance-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #eef3ff;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+}
+.guidance-steps strong { font-size: 14px; }
+.guidance-steps p { margin: 3px 0 0; color: var(--text); font-size: 14px; }
+
+/* make the 'analyze another' link look like the button */
+a.analyze-button { text-decoration: none; }
+
+/* results page + questions on phones */
+@media (max-width: 700px) {
+    .question-grid { grid-template-columns: 1fr; }
+    .results-section { padding: 40px 0 70px; }
+    .result-body { padding: 24px 20px; }
+    .overall-percent { font-size: 46px; }
+    .score-heading { flex-wrap: wrap; }
+    .guidance-card { padding: 22px 20px; }
+    .guidance-section { margin-top: 50px; }
+}
+
+/* safe email: green note above the tips */
+.safe-note {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #eaf8f1;
+    color: #16885d;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* level name under the big number */
+.overall-level {
+    display: inline-block;
+    margin: -4px 0 14px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--level-bg);
+    color: var(--level);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* the 5 levels under the bar */
+.risk-scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.risk-scale li {
+    padding: 8px 4px 6px;
+    border-top: 5px solid var(--level-fill);
+    border-radius: 6px;
+    color: #69758a;
+    font-size: 11px;
+    line-height: 1.3;
+}
+.scale-name { display: block; font-weight: 700; }
+.scale-range { display: block; }
+
+/* the level we are in now */
+.risk-scale li.is-active {
+    background: var(--level-bg);
+    color: var(--level);
+}
+
+/* on phones the names get small, so less padding */
+@media (max-width: 700px) {
+    .risk-scale { gap: 3px; }
+    .risk-scale li { font-size: 10px; padding: 6px 2px; }
+}
+
+
+/* Dark mode */
+/* the button in the header */
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary);
+}
+.theme-toggle:hover { background: #eaf0ff; }
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+html.dark .theme-toggle .icon-sun { display: block; }
+html.dark .theme-toggle .icon-moon { display: none; }
+html.dark .theme-toggle:hover { background: #1e2c4d; }
+
+/* dark colors: most of the site uses these variables */
+html.dark {
+    --primary: #5b8cff;
+    --primary-dark: #3f6fe0;
+    --navy: #e8eefc;
+    --text: #a9b5cb;
+    --line: #26324a;
+    --background: #0d1526;
+    --white: #151f33;
+    color-scheme: dark;
+}
+
+/* parts that had their own light colors */
+html.dark .site-header { background: rgba(13, 21, 38, 0.92); }
+
+html.dark .hero-tags span,
+html.dark .step-card,
+html.dark .site-footer,
+html.dark .about-team,
+html.dark .supervisor-modal,
+html.dark .guidance-card,
+html.dark .analyzer-card { background: var(--white); border-color: var(--line); }
+
+html.dark .nav-button,
+html.dark .eyebrow,
+html.dark .field-number,
+html.dark .step-icon,
+html.dark .risk-meter,
+html.dark .guidance-steps li::before,
+html.dark .question-option:has(input:checked) { background: #1e2c4d; border-color: #2c3c60; }
+
+html.dark .nav-button:hover { background: #263864; }
+
+html.dark .form-field input,
+html.dark .form-field textarea,
+html.dark .question-option,
+html.dark .overall-box { background: #0f192d; border-color: #2a3854; color: var(--navy); }
+html.dark .form-field input:focus,
+html.dark .form-field textarea:focus { background: #111c33; }
+
+html.dark .about-section { background: #101a2e; border-color: #1f2a40; }
+
+html.dark .team-member { background: #18233a; border-color: var(--line); }
+html.dark .supervisor-card:hover,
+html.dark .member-card:hover { background: #1e2c4d; }
+
+html.dark .card-badge,
+html.dark .safe-note { background: #12301f; }
+
+/* risk level colors, brighter text on dark backgrounds */
+html.dark .level-normal { --level: #4ade80; --level-bg: #0f2e1d; }
+html.dark .level-low { --level: #a3e635; --level-bg: #22300d; }
+html.dark .level-suspicious { --level: #facc15; --level-bg: #33290a; }
+html.dark .level-high { --level: #fb923c; --level-bg: #3a1f0d; }
+html.dark .level-critical { --level: #f87171; --level-bg: #3b1414; }
+html.dark .level-none { --level: #9aa6bc; --level-bg: #1b2436; }

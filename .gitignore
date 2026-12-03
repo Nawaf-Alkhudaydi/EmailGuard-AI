@@ -1,0 +1,6 @@
+# python cache files, they get made again on every run
+__pycache__/
+*.pyc
+
+# VS Code settings
+.vscode/
